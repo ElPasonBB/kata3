@@ -22,9 +22,12 @@ public class JsonSummarySerializer<T> implements SummarySerializer<T> {
     public void serialize(T report) {
         String json = gson.toJson(report);
         try {
+            if (path.getParent() != null) {
+                Files.createDirectories(path.getParent());
+            }
             Files.writeString(path, json, StandardCharsets.UTF_8);
         } catch (IOException e) {
-            throw new RuntimeException("Error al escribir en el fichero " + path.toString(), e);
+            throw new RuntimeException("Error al escribir en el fichero " + path, e);
         }
     }
 }

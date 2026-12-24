@@ -24,7 +24,7 @@ public class Main {
             DataFetcher dataFetcher = new HttpDataFetcher(client, gson);
             PokemonStorer store = new PokemonApiStorer("https://pokeapi.co/api/v2/pokemon?limit=20", 20, dataFetcher);
             List<Pokemon> pokemonList = store.load();
-            SummarySerializer<PokemonExperienceReport> serializer = new JsonSummarySerializer<>(gson, Path.of("data/summary.json"));
+            SummarySerializer<PokemonExperienceReport> serializer = new JsonSummarySerializer<>(gson, Path.of("data", "summary.json"));
             CalculateTotalExpOperation CalculateTotalExpOperation = new CalculateTotalExpOperation(pokemonList);
             serializer.serialize(CalculateTotalExpOperation.execute());
         }
