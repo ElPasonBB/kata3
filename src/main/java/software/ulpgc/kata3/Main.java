@@ -23,11 +23,15 @@ public class Main {
         try (HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(20)).build()) {
             Gson gson = new GsonBuilder().setPrettyPrinting().create();
             DataFetcher dataFetcher = new HttpDataFetcher(client, gson);
-            PokemonStorer store = new PokemonApiStorer("https://pokeapi.co/api/v2/pokemon?limit=20", 20, dataFetcher);
-            List<Pokemon> pokemonList = store.load();
-            SummarySerializer<PokemonHeightReport> serializer = new JsonSummarySerializer<>(gson, Path.of("data", "summary.json"));
-            Operation<PokemonHeightReport> operation = new CalculateTotalHeightOperation(pokemonList);
-            serializer.serialize(operation.execute());
+            try {
+                PokemonStorer store = new PokemonApiStorer("https://pokeapi.co/api/v2/noexiste12345", 20, dataFetcher);
+                List<Pokemon> pokemonList = store.load();
+                SummarySerializer<PokemonHeightReport> serializer = new JsonSummarySerializer<>(gson, Path.of("data", "summary.json"));
+                Operation<PokemonHeightReport> operation = new CalculateTotalHeightOperation(pokemonList);
+                serializer.serialize(operation.execute());
+            } catch (RuntimeException e) {
+                System.out.println("Error al intentar recuperar los datos de la URL: " + e.getMessage());
+            }
         }
     }
 }
