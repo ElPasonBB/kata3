@@ -24,7 +24,7 @@ public class Main {
             Gson gson = new GsonBuilder().setPrettyPrinting().create();
             DataFetcher dataFetcher = new HttpDataFetcher(client, gson);
             try {
-                PokemonStorer store = new PokemonApiStorer("https://pokeapi.co/api/v2/noexiste12345", 20, dataFetcher);
+                PokemonStorer store = new PokemonApiStorer("https://pokeapi.co/api/v2/pokemon?limit=20", 20, dataFetcher);
                 List<Pokemon> pokemonList = store.load();
                 SummarySerializer<PokemonHeightReport> serializer = new JsonSummarySerializer<>(gson, Path.of("data", "summary.json"));
                 Operation<PokemonHeightReport> operation = new CalculateTotalHeightOperation(pokemonList);
